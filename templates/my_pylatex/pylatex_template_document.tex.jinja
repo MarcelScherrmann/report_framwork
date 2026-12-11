@@ -1,0 +1,62 @@
+% Colors
+\definecolor{BrandBlue}{HTML}{1a60a6}
+\definecolor{BrandGray}{HTML}{000000}
+\definecolor{RowGray}{HTML}{F2F2F2}
+
+% Dynamic variables
+\newcommand{\reporttitle}{{ REPORT_TITLE }}
+\newcommand{\reportsubtitle}{{ REPORT_SUBTITLE }}
+\newcommand{\reportdate}{{ DATE }}
+\newcommand{\companyname}{{ COMPANY_NAME }}
+
+% Title Page
+\begin{titlepage}
+\newgeometry{top=0cm,bottom=0cm,left=0cm,right=0cm}
+\thispagestyle{empty}
+
+% Background image
+\begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=center] at (current page.center) {
+        \includegraphics[width=\paperwidth]{assets/title_page.jpeg}
+    };
+    \node[anchor=north west, xshift=2cm, yshift=-2cm] at (current page.north west) {
+        \includegraphics[width=0.25\paperwidth]{assets/generic_logo.pdf}
+    };
+\end{tikzpicture}
+
+% Text overlay
+\begin{textblock*}{10cm}(3.62cm, 10cm) % Adjust position
+    {\noindent\fontsize{28}{32}\selectfont\textbf{\textcolor{BrandBlue}{\reporttitle}}}\\[2em]
+    {\fontsize{14}{16}\selectfont\textbf{\textcolor{black}\reportsubtitle}}\\[1em]
+    {\fontsize{14}{16}\selectfont\textcolor{black}\reportdate}
+\end{textblock*}
+
+\end{titlepage}
+\restoregeometry
+\clearpage
+
+% -------------------------------
+% HEADER & FOOTER SETUP
+% -------------------------------
+\pagestyle{fancy}
+\fancyhf{} % Clear default header/footer
+\renewcommand{\headrulewidth}{0.4pt} % Horizontal line in header
+\renewcommand{\footrulewidth}{0.4pt} % Horizontal line in footer
+
+% Header: Report title
+\fancyhead[L]{\textcolor{BrandGray}{\reporttitle}}
+\fancyhead[R]{\textcolor{BrandGray}{\thepage}}
+
+% Footer: Company name
+\fancyfoot[C]{\textcolor{BrandGray}{\companyname}}
+
+% ===== TABLE OF CONTENTS =====
+\pagenumbering{roman}
+\setcounter{tocdepth}{3}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+% =============== CONTENT ==============
+% Optionally reset page numbering after title page:

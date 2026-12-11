@@ -1,0 +1,58 @@
+[project]
+name = "report-framework"
+version = "0.1.0"
+description = "PyLatx based Report framwork."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pylatex>=1.4.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+# Set maximum line length (88 is Black default; 100 or 120 is common for modern screens)
+line-length = 120
+target-version = "py313"
+
+# Exclude generated output or virtual environments
+exclude = [
+    ".venv",
+    "output",
+]
+
+[tool.ruff.lint]
+# Enable preview rules (required for CPY001 copyright checks)
+preview = true
+
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes (unused imports, undefined variables)
+    "I",   # isort (automatic import sorting)
+    "B",   # flake8-bugbear (common Python bugs & design pitfalls)
+    "UP",  # pyupgrade (modernizes syntax for Python 3.13)
+    "SIM", # flake8-simplify (simplifies redundant code)
+    "RUF", # Ruff-specific rules
+    "CPY", # flake8-copyright (enforces your copyright header)
+]
+
+ignore = [
+    "line-too-long", # Handled automatically by `ruff format`
+]
+
+[tool.ruff.lint.flake8-copyright]
+# Ensures every Python file starts with your copyright notice
+# notice-rgx = "(?i)Copyright \\(c\\) 2026 Your Name"
+notice-rgx = "(?i)Copyright \\(c\\) 2026 Marcel Scherrmann"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.7",
+]
